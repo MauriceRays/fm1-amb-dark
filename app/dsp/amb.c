@@ -30,26 +30,28 @@ static const en_param_t PARAMS[P_NPARAMS] = {
     {"Tune", -50, 50, 0},     {"MIDI out", 0, 1, 1},    {"Tempo", 30, 120, 72},   {"Root", 0, 11, 2},
     {"Mode", 0, EN_NMODES - 1, 1}, {"Bell oct", -2, 2, 0}, {"Pad tone", 0, 1, 0},
     {"Bass oct", -1, 1, 0},   {"Glide", 0, 100, 20},    {"Fifth", 0, 100, 35},
-    {"Swing", 0, 100, 0},     {"Hats", 0, 100, 50},
+    {"Swing", 0, 100, 0},     {"Glitch", 0, 100, 45},
 };
 const en_param_t *en_param_info(int i) { return (i >= 0 && i < P_NPARAMS) ? &PARAMS[i] : &PARAMS[0]; }
 
 /* the pieces: eight recipes for the whole garden (the FM-1's PRESETS, the web app's cards). Tune and
  * MIDI out are taken from here by neither: they belong to the player, not the piece */
-/*                     Pad Bel Bas Pul  Den Evo Dri Hit  Ech ET Rev Siz  Bri Swe Ton Mot  Tun MI Tem Rt Md Oc  PT  BO Gli Fif  Swi Hat
- * (PT: the pad's colour, 0 Rhodes, 1 Voices; BO: the bass's octave) */
+/*                     Pad Bel Bas Pul  Den Evo Dri Hit  Ech ET Rev Siz  Bri Swe Ton Mot  Tun MI Tem Rt Md Oc  PT  BO Gli Fif  Swi Glt
+ * (PT: the pad's colour, 0 Rhodes, 1 Voices; BO: the bass's octave; Glt: how much glitch).
+ * The dark edit: every piece sits lower and duller than it did (Bri, Ton down; the bells' registers and the pad's are
+ * an octave lower in the engine), the modes lean minor, and every piece has some pulse and some glitch. */
 static const struct {
     const char *name;
     int8_t v[P_NPARAMS];
 } PIECES[EN_NPIECES] = {
-    {"Garden",       {60, 65, 45, 40, 40, 35, 25, 35, 45, 3, 65, 80, 40, 60, 50, 50, 0, 1, 72, 2, 1, 0, 0, 0, 20, 35, 0, 50}},
-    {"Departures",   {35, 75, 0, 0, 35, 30, 40, 0, 30, 3, 70, 85, 20, 55, 5, 40, 0, 1, 60, 1, 0, -1, 0, 0, 30, 25, 0, 40}},
-    {"Voices",       {85, 0, 25, 0, 30, 30, 50, 0, 20, 5, 80, 90, 67, 70, 30, 55, 0, 1, 56, 5, 5, 0, 1, -1, 45, 30, 0, 40}},
-    {"Afternoon",    {50, 65, 35, 25, 55, 45, 20, 30, 50, 2, 60, 75, 60, 50, 60, 55, 0, 1, 84, 7, 3, 0, 0, 0, 15, 40, 15, 65}},
-    {"Night Bus",    {45, 55, 55, 60, 45, 50, 15, 55, 55, 1, 55, 70, 35, 40, 75, 70, 0, 1, 96, 9, 5, 0, 0, 0, 10, 45, 30, 70}},
-    {"Shoreline",    {40, 60, 30, 0, 30, 40, 40, 0, 85, 4, 55, 95, 30, 80, 0, 85, 0, 1, 64, 4, 6, 0, 0, 0, 40, 20, 0, 30}},
-    {"Glass",        {35, 80, 30, 20, 60, 55, 25, 25, 45, 2, 65, 80, 55, 45, 90, 50, 0, 1, 76, 3, 7, 1, 0, 1, 10, 30, 10, 85}},
-    {"Tides",        {55, 60, 40, 35, 45, 75, 10, 40, 50, 3, 65, 85, 60, 60, 55, 95, 0, 1, 70, 10, 4, 0, 1, 0, 25, 55, 10, 50}},
+    {"Garden",       {60, 55, 52, 48, 38, 40, 25, 50, 50, 3, 70, 85, 18, 65, 20, 55, 0, 1, 72, 2, 1, 0, 0, 0, 25, 35, 0, 45}},
+    {"Departures",   {38, 70, 22, 28, 35, 30, 40, 38, 35, 3, 76, 88, 10, 60, 6, 45, 0, 1, 60, 1, 5, 0, 0, 0, 35, 25, 0, 35}},
+    {"Voices",       {85, 0, 28, 14, 30, 30, 50, 25, 22, 5, 82, 90, 34, 70, 30, 55, 0, 1, 56, 5, 5, 0, 1, -1, 45, 30, 0, 35}},
+    {"Afternoon",    {50, 58, 40, 36, 50, 45, 20, 45, 52, 2, 68, 80, 26, 55, 30, 55, 0, 1, 78, 7, 5, 0, 0, 0, 15, 40, 15, 45}},
+    {"Night Bus",    {45, 50, 60, 68, 45, 50, 15, 60, 55, 1, 60, 72, 28, 45, 38, 70, 0, 1, 92, 9, 2, 0, 0, 0, 10, 45, 30, 70}},
+    {"Shoreline",    {42, 58, 36, 22, 30, 40, 40, 28, 85, 4, 62, 95, 16, 80, 0, 85, 0, 1, 60, 4, 7, 0, 0, 0, 40, 20, 0, 40}},
+    {"Glass",        {35, 68, 36, 28, 55, 55, 25, 32, 45, 2, 68, 82, 20, 45, 60, 50, 0, 1, 70, 3, 7, 0, 0, 0, 10, 30, 10, 70}},
+    {"Tides",        {55, 52, 46, 40, 45, 75, 10, 45, 55, 3, 70, 88, 28, 62, 28, 95, 0, 1, 66, 10, 5, 0, 1, 0, 25, 55, 10, 55}},
 };
 
 const char *en_piece_name(int i) { return PIECES[(unsigned)i < EN_NPIECES ? i : 0].name; }
@@ -389,6 +391,7 @@ typedef struct {
     float ic[4];                                /* the two filters' states */
     float c1[4], c2[4];                         /* their coefficients: a1, a2, a3, k */
     float vib, pan;
+    float sg;                                   /* the sub-octave's gain: only the lowest voice carries one */
     float hf;                                   /* a handoff's fade: 1 normal */
     uint8_t midi_note, hand;                    /* hand: 1 fading out of the old key, 2 into the new */
     uint8_t voices;                             /* this breath's colour: 0 Rhodes, 1 Voices */
@@ -499,7 +502,7 @@ static void pad_coefs(pad_t *v, int i)          /* every 32 samples: the breath,
     f = mtof(v->note + 0.08f * motion * mod[i].v);                          /* a slow drift, as tape */
     v->inc[0] = f * 0.99856f * (1.0f / EN_SR);  /* -2.5 and +2.5 cents */
     v->inc[1] = f * 1.00144f * (1.0f / EN_SR);
-    vw = fm_clampf((float)bright * 0.01f + 0.25f * arcm + 0.2f * motion * mod[(i + 2) % NMOD_PAD].v, 0.0f, 1.0f) * 2.999f;
+    vw = fm_clampf((float)bright * 0.01f + 0.25f * arcm + 0.2f * motion * mod[(i + 2) % NMOD_PAD].v, 0.0f, 1.0f) * 2.0f;   /* "oo" .. "ah": never the bright "eh" */
     a = (int)vw;
     vw -= (float)a;
     f1 = VOWEL[a][0] + (VOWEL[a + 1][0] - VOWEL[a][0]) * vw;
@@ -531,7 +534,7 @@ static float bass_vol, glide_k = 1.0f / (0.25f * EN_SR);      /* glide_k: 1 / th
 /* ----------------------------------------------------------------- bells --- */
 #define NBELL 6
 typedef struct {
-    float cph, mph, cinc, minc, amp, adec, idx, idec, att, gl, gr;
+    float cph, mph, cinc, minc, amp, adec, idx, idec, att, gl, gr, fc0, lp1, lp2;
     int32_t wait;
     uint8_t on, note, loop;
 } bell_t;
@@ -539,26 +542,43 @@ static bell_t bell[NBELL];
 static float bell_vol, btone;
 static int8_t loop_note[EN_NLOOP][EN_LOOP_MAX];
 static uint8_t loop_vel[EN_NLOOP][EN_LOOP_MAX], loop_pos[EN_NLOOP];
-static const uint8_t LOOP_BASE[EN_NLOOP] = {72, 67, 79, 62};     /* each loop's register */
+static const uint8_t LOOP_BASE[EN_NLOOP] = {60, 55, 67, 50};     /* each loop's register: an octave lower than it was */
 static const float LOOP_PAN[EN_NLOOP] = {-0.6f, 0.35f, 0.7f, -0.25f};
 static const float RATIO[5] = {1.0f, 2.0f, 3.0f, 3.5f, 4.77f};
 
 /* ----------------------------------------------------------------- pulse --- */
 typedef struct {
-    float ph, inc, inc_end, amp, adec, idx, x1, x2, att, mph[4], pend;
+    float ph, inc, inc_end, amp, adec, idx, fdec, pw, pl, pr, x1, x2, att, pend;
     int32_t wait;                               /* swing: samples until a hit that waits (pend: its velocity) */
     uint8_t on, note;
 } drum_t;
 static drum_t drum[EN_NDRUM];
 static uint8_t drum_pos[EN_NDRUM];
 static uint32_t drum_pat[EN_NDRUM];
-static float pulse_vol, swing, hat_f = 0.9f, hat_open = 0.42f;
+static float pulse_vol, swing, glit;            /* glit: Glitch, 0..1 */
 static float step_len, pulse_left;               /* a sixteenth, in samples; to the next MIDI clock pulse */
 static uint32_t noise = 22222u;
-static const uint8_t DRUM_KMAX[EN_NDRUM] = {5, 7, 3};
-static const uint8_t DRUM_GM[EN_NDRUM] = {36, 42, 46};          /* kick, closed hat, open hat */
-/* the hats' metal: four square waves at the 808's inharmonic ratios (Hz / EN_SR) */
-static const float HAT_INC[4] = {304.4f / EN_SR, 369.6f / EN_SR, 522.7f / EN_SR, 800.0f / EN_SR};
+static const uint8_t DRUM_KMAX[EN_NDRUM] = {5, 6, 3};
+static const uint8_t DRUM_GM[EN_NDRUM] = {36, 41, 37};          /* kick, low tom (the sub-pulse), side stick (the glitch) */
+
+/* the glitch voice: a burst, or a short run of them, of crushed noise or a crushed square on a chord tone;
+ * sample-rate reduced, quantised, then low-passed twice (nothing above ~2 kHz: it is a dark glitch) */
+static struct {
+    uint8_t on, tone;                           /* tone: this burst is a pitched buzz, not a tick */
+    float ph, inc, amp, amp0, adec, held, q, lp1, lp2, pl, pr, bend;
+    int32_t hold_n, hold_c, len, blen, gap, gap_c, bursts;
+} gx;
+
+static float mlp[2];                            /* the master's tilt: a one-pole low-pass at ~5 kHz */
+
+/* the tape's tears: now and then the echoes' return is crushed, held in a staircase or dropped out for a moment
+ * (a tape that is failing), which the plate then rings. Glitch sets how often */
+static struct {
+    int32_t left, idle;                         /* samples left in a tear, to the next one */
+    uint8_t kind;                               /* 1 crush, 2 dropout, 3 hold */
+    int32_t hold_n, hold_c;
+    float held[4], q, gain, lp[4];
+} eg = {0, 44100 * 14, 0, 1, 0, {0, 0, 0, 0}, 64.0f, 1.0f, {0, 0, 0, 0}};
 
 /* ------------------------------------------------------------------ space --- */
 static float echo_send, rev_send, echo_len, echo_len_t, echo_fb = 0.55f;
@@ -588,7 +608,7 @@ static void pad_retarget(void)                  /* the chord's tones to the four
     chord_nt = en_chord_tones(pool, par[P_ROOT], deg, chord_pcs);
     for (i = 0; i < EN_NPAD; i++)
         from[i] = (int)(pad[i].target + 0.5f);
-    en_voice_lead(from, chord_pcs, chord_nt, to, 48, 77);
+    en_voice_lead(from, chord_pcs, chord_nt, to, 45, 72);   /* A2..C5: lower and warmer (below ~A2 four close voices roughen: beating at 20-50 Hz) */
     for (i = 0; i < EN_NPAD; i++) {             /* each voice takes its note at its next breath */
         pad[i].target = (float)to[i];
         en_chord[i] = (uint8_t)to[i];
@@ -758,13 +778,15 @@ static void bell_voice(int l, int n, float vel, int32_t wait)
     ri = par[P_BTONE] * 5 / 101 + LOOP_RAT[l];
     v->minc = v->cinc * RATIO[ri < 0 ? 0 : ri > 4 ? 4 : ri];
     v->amp = vel;
-    t60 = 4.2f - (float)(n - 60) * 0.06f;       /* the low bells ring longer */
+    t60 = 4.2f - (float)(n - 60) * 0.06f;       /* the low bells ring longer (and they are an octave lower now) */
     t60 = fm_clampf(t60, 1.6f, 5.0f) * LOOP_DEC[l];
     v->adec = fm_expf(-6.9f / (t60 * EN_SR));
     /* Bell tone: 0 a round, nearly pure tone; 100 a long metallic clang (index in radians, as turns) */
-    v->idx = (0.15f + 6.5f * btone * btone) * LOOP_IDX[l] * (0.6f + 0.4f * vel) * (1.0f / FM_TWO_PI);
+    v->idx = (0.10f + 5.2f * btone * btone) * LOOP_IDX[l] * (0.6f + 0.4f * vel) * (1.0f / FM_TWO_PI);
     v->idec = fm_expf(-6.9f / ((0.35f + 2.6f * btone) * EN_SR));
     v->att = 0.0f;
+    v->fc0 = 900.0f + 7000.0f * btone;           /* the strike's brightness: two poles, closing as the bell dies */
+    v->lp1 = v->lp2 = 0.0f;
     p = (LOOP_PAN[l] + 1.0f) * (FM_PI / 4.0f);
     v->gl = fm_cosf(p);
     v->gr = fm_sinf(p);
@@ -779,8 +801,8 @@ static void bell_ring(int l, int slot)
     float vel = (float)loop_vel[l][slot] * 0.01f;
     int32_t wait = irand(2600);                 /* a human hand: up to 60 ms late */
     bell_voice(l, n, vel, wait);
-    if (n + 12 <= 103 && frand() < 0.08f + 0.12f * fm_maxf(arcm, 0.0f))
-        bell_voice(l, n + 12, vel * 0.4f, wait + 300 + irand(2000));   /* now and then, its octave */
+    if (n - 12 >= 36 && frand() < 0.14f + 0.1f * fm_maxf(-arcm, 0.0f))
+        bell_voice(l, n - 12, vel * 0.55f, wait + 300 + irand(2000));  /* now and then, its octave below (more when sparse) */
 }
 
 /* ---------------------------------------------------------------- pulse --- */
@@ -818,6 +840,38 @@ static void drums_evolve(void)                  /* a bar: a pattern turns, or ga
     drum_publish(d);
 }
 
+static void glitch_burst(void)                  /* one burst of the glitch: its source, its length, its pitch */
+{
+    if (gx.tone) {                              /* a buzz on a chord tone, a little flat as it dies */
+        int n = 36 + chord_pcs[irand(chord_nt)] + 12 * irand(3);
+        gx.inc = mtof((float)n) * (1.0f / EN_SR);
+        gx.blen = 1800 + irand(4200);           /* 40 to 135 ms */
+    } else {
+        gx.blen = 30 + irand(260);              /* a tick: under 7 ms */
+    }
+    gx.len = gx.blen;
+    gx.adec = fm_expf(-5.0f / (float)gx.blen);
+    gx.ph = 0.0f;
+}
+
+static void glitch_fire(float vel)
+{
+    int k = irand(100);
+    float pan = (frand() * 2.0f - 1.0f) * 0.8f;
+    gx.on = 1;
+    gx.amp0 = gx.amp = vel;
+    gx.pl = fm_cosf((pan + 1.0f) * (FM_PI / 4.0f));
+    gx.pr = fm_sinf((pan + 1.0f) * (FM_PI / 4.0f));
+    gx.hold_n = 1 + irand(2 + (int)(9.0f * glit));            /* the sample rate, down by 1 to 11 times */
+    gx.hold_c = 0;
+    gx.q = fm_exp2f(6.0f - 3.0f * glit * frand());           /* 64 levels, crushed to 8 */
+    gx.tone = (uint8_t)(k >= 35);               /* 35%: a tick; the rest buzz */
+    gx.bursts = k >= 70 ? 2 + irand(5) : 0;     /* 30%: a stutter, 3 to 7 bursts in all */
+    gx.gap = 500 + irand(1500);                 /* 11 to 45 ms apart */
+    gx.gap_c = 0;
+    glitch_burst();
+}
+
 static void drum_fire(int d, float vel)
 {
     drum_t *v = &drum[d];
@@ -825,22 +879,36 @@ static void drum_fire(int d, float vel)
     v->amp = vel;
     v->att = 0.0f;
     switch (d) {
-    case 0: {                                   /* thump: the chord's root, low, falling into place */
-        float f = mtof((float)(36 + chord_pcs[0]));
+    case 0: {                                   /* thump: the chord's root, very low, falling into place */
+        float f = mtof((float)(28 + chord_pcs[0]));
         v->note = DRUM_GM[0];
-        v->inc = f * 2.2f * (1.0f / EN_SR);
+        v->inc = f * 2.4f * (1.0f / EN_SR);
         v->inc_end = f * (1.0f / EN_SR);
-        v->adec = fm_expf(-6.9f / (0.45f * EN_SR));
+        v->adec = fm_expf(-6.9f / (0.7f * EN_SR));
         break;
     }
-    case 1:                                     /* closed hat: short; it chokes the open one */
-        v->note = DRUM_GM[1];
-        v->adec = fm_expf(-6.9f / (0.06f * EN_SR));
-        drum[2].adec = fm_expf(-6.9f / (0.02f * EN_SR));
+    case 1: {                                   /* sub-pulse: a muffled pulse wave on a chord tone, its filter closing as it dies */
+        int k = irand(100), n = 48 + chord_pcs[0];
+        if (k >= 55 && chord_nt >= 3)
+            n = k < 82 ? 48 + chord_pcs[2] : 60 + chord_pcs[0];     /* the fifth, now and then the octave */
+        v->note = (uint8_t)n;
+        v->inc = mtof((float)n) * (1.0f / EN_SR);
+        v->ph = 0.0f;
+        v->pw = 0.3f + 0.2f * frand();
+        v->idx = 1.0f;                          /* the filter's envelope */
+        v->adec = fm_expf(-6.9f / ((0.3f + 0.35f * frand()) * EN_SR));
+        v->fdec = fm_expf(-6.9f / (0.22f * EN_SR));
+        {
+            float p = (frand() * 2.0f - 1.0f) * 0.5f;
+            v->pl = fm_cosf((p + 1.0f) * (FM_PI / 4.0f));
+            v->pr = fm_sinf((p + 1.0f) * (FM_PI / 4.0f));
+        }
         break;
-    default:                                    /* open hat: a long, soft "tss" */
+    }
+    default:                                    /* the glitch has a voice of its own (gx) */
+        v->on = 0;
         v->note = DRUM_GM[2];
-        v->adec = fm_expf(-6.9f / (hat_open * EN_SR));
+        glitch_fire(vel);
         break;
     }
     en_drum_glow[d] = 1.0f;
@@ -851,6 +919,8 @@ static void drum_fire(int d, float vel)
 static void drum_hit(int d, float vel, int off)  /* off: an off sixteenth, which Swing delays */
 {
     int32_t w = off ? (int32_t)(swing * step_len) : 0;
+    if (d == 2 && frand() < 0.4f)               /* the glitch is late, off the grid, 40% of the time */
+        w += 1 + (int32_t)(frand() * 0.7f * step_len);
     if (w > 0) {
         drum[d].wait = w;
         drum[d].pend = vel;
@@ -895,12 +965,14 @@ static void tick(void)
             drums_evolve();
     }
     for (d = 0; d < EN_NDRUM; d++) {
-        if (drum_pat[d] >> drum_pos[d] & 1u && !pulse_rest)
+        if (drum_pat[d] >> drum_pos[d] & 1u && !pulse_rest && (d != 2 || (glit > 0.0f && frand() < 0.08f + 0.5f * glit * glit)))
             drum_hit(d, ((drum_pos[d] == 0 ? 0.95f : 0.6f) + 0.25f * frand()) * pa, (int)(sixteenth & 1u));
         en_drum_pos[d] = drum_pos[d];
         if (++drum_pos[d] >= EN_DRUM_N[d])
             drum_pos[d] = 0;
     }
+    if (glit > 0.0f && !pulse_rest && par[P_HITS] > 0 && frand() < glit * 0.012f * (1.0f + evolve))
+        drum_hit(2, (0.5f + 0.5f * frand()) * pa, 0);        /* a stray glitch, between the patterns' */
     if ((sixteenth & 3u) == 0u) {               /* the loops step in quarter notes */
         for (l = 0; l < EN_NLOOP; l++) {
             int s = loop_pos[l];
@@ -972,7 +1044,7 @@ static inline void reverb(float in, float *ol, float *or_)
     float x, a, b, fb_l = tap(&dl[L_D2R], DS(3163)), fb_r = tap(&dl[L_D2L], DS(3720));
     push(&dl[L_PRE], in);
     x = tap(&dl[L_PRE], PRE_N);
-    pl_bw += 0.6f * (x - pl_bw);
+    pl_bw += 0.42f * (x - pl_bw);
     x = allpass(&dl[L_IN1], DS(142), pl_bw, 0.75f);
     x = allpass(&dl[L_IN2], DS(107), x, 0.75f);
     x = allpass(&dl[L_IN3], DS(379), x, 0.625f);
@@ -985,13 +1057,13 @@ static inline void reverb(float in, float *ol, float *or_)
     a = allpass_mod(&dl[L_APL], (float)DS(672) + (float)EXC * lfo_s, x + pl_decay * fb_l, -0.7f);
     push(&dl[L_D1L], a);
     b = tap(&dl[L_D1L], DS(4453));
-    pl_damp_l += 0.45f * (b - pl_damp_l);
+    pl_damp_l += 0.24f * (b - pl_damp_l);
     b = allpass(&dl[L_AP2L], DS(1800), pl_damp_l * pl_decay, pl_dd2);
     push(&dl[L_D2L], b);
     a = allpass_mod(&dl[L_APR], (float)DS(908) + (float)EXC * lfo_c, x + pl_decay * fb_r, -0.7f);
     push(&dl[L_D1R], a);
     b = tap(&dl[L_D1R], DS(4217));
-    pl_damp_r += 0.45f * (b - pl_damp_r);
+    pl_damp_r += 0.24f * (b - pl_damp_r);
     b = allpass(&dl[L_AP2R], DS(2656), pl_damp_r * pl_decay, pl_dd2);
     push(&dl[L_D2R], b);
     *ol = 0.6f * (tap(&dl[L_D1R], DS(266)) + tap(&dl[L_D1R], DS(2974)) - tap(&dl[L_AP2R], DS(1913)) +
@@ -1111,8 +1183,8 @@ static inline void echoes(float in, float *el, float *er, float *xl, float *xr)
 {
     float y = (float)plex[plex_w] * (1.0f / 12000.0f);         /* the Echoplex: 160 ms, fed back, darker */
     int t = plex_w - PLEX_TAP;
-    plex_lp += 0.35f * (y - plex_lp);
-    plex_lp2 += 0.35f * ((float)plex[t < 0 ? t + PLEX_N : t] * (1.0f / 12000.0f) - plex_lp2);
+    plex_lp += 0.24f * (y - plex_lp);
+    plex_lp2 += 0.24f * ((float)plex[t < 0 ? t + PLEX_N : t] * (1.0f / 12000.0f) - plex_lp2);
     plex[plex_w] = s16(in + 0.55f * plex_lp);
     if (++plex_w >= PLEX_N)
         plex_w = 0;
@@ -1129,7 +1201,7 @@ static inline void echoes(float in, float *el, float *er, float *xl, float *xr)
             d = (float)(TAPE_N - 4);
         h1 = tape_read(d);
         h2 = tape_read(d * head2);
-        tape_lp += 0.55f * (h1 + fb_lean * (h2 - h1) - tape_lp);   /* each time round: darker, thinner */
+        tape_lp += 0.34f * (h1 + fb_lean * (h2 - h1) - tape_lp);   /* each time round: darker, thinner */
         tape_hp += 0.03f * (tape_lp - tape_hp);
         fb = tape_lp - tape_hp;
         if (++tape_w >= TAPE_N)
@@ -1175,10 +1247,7 @@ static void apply(int p, int v)
         break;
     case P_GLIDE: glide_k = 1.0f / ((0.02f + 0.012f * (float)v) * EN_SR); break;   /* 20 ms .. 1.2 s */
     case P_SWING: swing = (float)v * 0.005f; break;      /* the off sixteenths up to half a step late */
-    case P_HATS:
-        hat_f = 0.55f + 0.0070f * (float)v;               /* the high-pass: ~4 kHz dark .. ~10 kHz bright */
-        hat_open = 0.6f - 0.0035f * (float)v;             /* the open hat: long and soft .. short and crisp */
-        break;
+    case P_GLITCH: glit = (float)v * 0.01f; break;           /* how often and how hard it tears */
     case P_DRIFT:
         if (drift_total > 0.0f) {                /* keep the progress, at the new pace */
             float frac = drift_left / drift_total;
@@ -1275,6 +1344,9 @@ static void quiet(void)
         bell[i].on = 0;
     for (i = 0; i < EN_NDRUM; i++)
         drum[i].on = 0, drum[i].wait = 0;
+    gx.on = 0;
+    eg.left = 0;
+    eg.gain = 1.0f;
     for (i = 0; i < EN_NPAD; i++)
         pad[i].amp = 0.0f;
     bass.amp = 0.0f;
@@ -1301,18 +1373,27 @@ void en_init(void)
         mod[i].left = 0;
     }
     for (i = 0; i < EN_NPAD; i++) {
-        pad[i].note = pad[i].target = (float)(50 + 7 * i);
+        pad[i].note = pad[i].target = (float)(45 + 6 * i);
         pad[i].pan = PAD_PAN[i];
         pad[i].amp = 0.0f;
         pad[i].ph[0] = 0.0f;
         pad[i].ph[1] = 0.37f;
         pad[i].vib = 0.3f * (float)i;
         pad[i].midi_note = 0;
+        pad[i].sg = 0.0f;
         pad[i].hf = 1.0f;
         pad[i].hand = 0;
     }
     arcm = 0.0f;
     pad_gain = 0.0f;
+    gx.on = 0;
+    gx.lp1 = gx.lp2 = 0.0f;
+    eg.left = 0;
+    eg.idle = (int32_t)(14.0f * EN_SR);
+    eg.gain = 1.0f;
+    for (i = 0; i < 4; i++)
+        eg.held[i] = eg.lp[i] = 0.0f;
+    mlp[0] = mlp[1] = 0.0f;
     for (i = 0; i < P_NPARAMS; i++)
         apply(i, PARAMS[i].def);
     pool_set(EN_MODE_POOL[par[P_MODE]]);
@@ -1443,7 +1524,7 @@ static float plp[4];
 
 static void pad_bus(uint32_t n)
 {
-    const float fc = fm_clampf(700.0f * fm_exp2f(bright * 0.03f + 0.6f * arcm), 300.0f, 9000.0f);
+    const float fc = fm_clampf(380.0f * fm_exp2f(bright * 0.024f + 0.5f * arcm), 200.0f, 3200.0f);   /* ~500 Hz at Bright 20 */
     const float c = 1.0f - fm_expf(-FM_TWO_PI * fc * (1.0f / EN_SR));
     uint32_t j;
     for (j = 0; j < n; j++) {
@@ -1454,9 +1535,9 @@ static void pad_bus(uint32_t n)
         plp[3] += c * (plp[2] - plp[3]);
         l = plp[1];
         r = plp[3];
-        mixl[j] += l * 0.8f;
-        mixr[j] += r * 0.8f;
-        rsend[j] += (l + r) * 0.6f;
+        mixl[j] += l * 0.9f;
+        mixr[j] += r * 0.9f;
+        rsend[j] += (l + r) * 0.65f;
         esend[j] += (l + r) * 0.2f;
     }
     for (j = 0; j < 4; j++)
@@ -1471,11 +1552,14 @@ static void render_pad(uint32_t n)
     for (j0 = 0; j0 < n; j0++)
         padl[j0] = padr[j0] = 0.0f;
     const float g = pad_vol * 0.5f;
+    float lowest = 127.0f;
+    for (i = 0; i < EN_NPAD; i++)
+        lowest = fm_minf(lowest, pad[i].note);
     pad_gain += (pad_gate - pad_gain) * fm_minf((float)n / ((pad_gate > 0.0f ? 2.0f : 5.0f) * EN_SR), 1.0f);
     for (i = 0; i < EN_NPAD; i++) {
         pad_t *v = &pad[i];
         float p0 = v->ph[0], p1 = v->ph[1], amp = v->amp, s0 = v->ic[0], s1 = v->ic[1], s2 = v->ic[2], s3 = v->ic[3],
-              gl, gr, pn, tgt = 0.0f, idx = 0.0f;
+              gl, gr, pn, tgt = 0.0f, idx = 0.0f, sg = v->sg, sgt = v->note < lowest + 0.5f ? 1.0f : 0.0f;
         uint32_t j;
         if (amp < 1e-5f && pad_gain < 1e-4f) {
             v->amp = 0.0f;
@@ -1486,20 +1570,24 @@ static void render_pad(uint32_t n)
         gr = fm_sinf((pn + 1.0f) * (FM_PI / 4.0f)) * g;
         for (j = 0; j < n; j++) {
             float x, v1, v2, v3, b1, l1, b2;
+            sg += (sgt - sg) * 0.0004f;
             if (!(j & 31u)) {
                 float br;
                 pad_coefs(v, i);
                 br = breath(v->t);
                 tgt = br * v->peak * pad_gain * v->hf;
                 /* the Rhodes blooms: more overtones as the breath swells (index in turns) */
-                idx = (0.04f + 0.1f * bright * 0.01f + 0.1f * br) * (1.0f + 0.4f * arcm);
+                idx = (0.025f + 0.07f * bright * 0.01f + 0.065f * br) * (1.0f + 0.3f * arcm);
             }
             if (!v->voices) {                    /* FM, the modulator at the carrier's pitch: a Rhodes */
                 float m = sine(p0) * idx;
-                x = (sine(p0 + m + 1.0f) + 0.12f * sine(2.0f * p0)) * 1.2f;   /* one carrier: no beating */
+                x = (sine(p0 + m + 1.0f) + 0.07f * sine(2.0f * p0)) * 1.2f + 0.45f * sg * sine(p1);   /* one carrier: no beating; the lowest voice has a sub-octave under it */
                 p0 += v->inc[0];
                 if (p0 >= 1.0f)
                     p0 -= 1.0f;
+                p1 += v->inc[0] * 0.5f;
+                if (p1 >= 1.0f)
+                    p1 -= 1.0f;
                 amp += (tgt - amp) * 0.01f;
                 x *= amp;
                 padl[j] += x * gl;
@@ -1507,10 +1595,13 @@ static void render_pad(uint32_t n)
                 continue;
             }
             /* as Discreet Music's Synthi: a mellow triangle (a sine's neighbour), a little saw in it */
-            x = (p0 < 0.5f ? 4.0f * p0 - 1.0f : 3.0f - 4.0f * p0) * 1.4f + 0.45f * blep_saw(p0, v->inc[0]) + 0.6f * sine(p0);
+            x = (p0 < 0.5f ? 4.0f * p0 - 1.0f : 3.0f - 4.0f * p0) * 1.4f + 0.25f * blep_saw(p0, v->inc[0]) + 0.7f * sine(p0);
             p0 += v->inc[0];
             if (p0 >= 1.0f)
                 p0 -= 1.0f;
+            p1 += v->inc[0] * 0.5f;
+            if (p1 >= 1.0f)
+                p1 -= 1.0f;
             v3 = x - s1;                         /* the first formant: TPT SVF (Zavalishin), bp and lp */
             v1 = v->c1[0] * s0 + v->c1[1] * v3;
             v2 = s1 + v->c1[1] * s0 + v->c1[2] * v3;
@@ -1525,7 +1616,7 @@ static void render_pad(uint32_t n)
             s3 = 2.0f * v2 - s3;
             b2 = v1 * v->c2[3];
             amp += (tgt - amp) * 0.01f;
-            x = (b1 + 0.5f * b2 + 0.45f * l1) * amp;
+            x = (b1 + 0.5f * b2 + 0.45f * l1 + 0.4f * sg * sine(p1)) * amp;      /* and a sub-octave under the vowel */
             padl[j] += x * gl;                   /* to the pad's bus: smoothed and chorused below */
             padr[j] += x * gr;
         }
@@ -1534,6 +1625,7 @@ static void render_pad(uint32_t n)
         v->ic[2] = fm_flush(s2);
         v->ic[3] = fm_flush(s3);
         v->amp = amp;
+        v->sg = sg;
         v->ph[0] = p0;
         v->ph[1] = p1;
         en_pad_note[i] = (uint8_t)v->note;
@@ -1576,13 +1668,14 @@ static void render_bass(uint32_t n)
 static void render_bells(uint32_t n)
 {
     int i;
-    const float g = bell_vol * 0.62f, arate = 0.0004f + 0.0056f * fm_minf(btone * 2.0f, 1.0f);
+    const float g = bell_vol * 0.78f, arate = 0.00025f + 0.0030f * fm_minf(btone * 2.0f, 1.0f);
     for (i = 0; i < NBELL; i++) {
         bell_t *v = &bell[i];
-        float cph = v->cph, mph = v->mph, amp = v->amp, idx = v->idx, att = v->att;
+        float cph = v->cph, mph = v->mph, amp = v->amp, idx = v->idx, att = v->att, l1 = v->lp1, l2 = v->lp2, la;
         uint32_t j = 0;
         if (!v->on)
             continue;
+        la = 1.0f - fm_expf(-1.425e-4f * v->fc0 * (0.35f + 0.65f * fm_minf(amp * 1.4f, 1.0f)));
         if (v->wait > 0) {
             if ((uint32_t)v->wait >= n) {
                 v->wait -= (int32_t)n;
@@ -1595,6 +1688,9 @@ static void render_bells(uint32_t n)
             float m = sine(mph) * idx, x;
             float p = cph + m + 4.0f;            /* + 4 turns: positive for the table */
             x = sine(p) * amp * att * g;
+            l1 += la * (x - l1);
+            l2 += la * (l1 - l2);
+            x = l2;
             mixl[j] += x * v->gl;
             mixr[j] += x * v->gr;
             rsend[j] += x * 0.7f;
@@ -1614,6 +1710,8 @@ static void render_bells(uint32_t n)
         v->amp = amp;
         v->idx = idx;
         v->att = att;
+        v->lp1 = fm_flush(l1);
+        v->lp2 = fm_flush(l2);
         if (amp < 0.0008f) {
             v->on = 0;
             midi(0x81, v->note, 0);
@@ -1621,41 +1719,94 @@ static void render_bells(uint32_t n)
     }
 }
 
-/* a hat: the metal and noise, high-passed (Chamberlin SVF, ~4 to 10 kHz by Hats); no pitch, little echo */
-static void render_hat(drum_t *v, uint32_t n, float g, float pl, float pr)
+/* the sub-pulse: a band-limited pulse wave through a resonant low-pass (Chamberlin SVF) whose cutoff falls from ~1.1 kHz
+ * to ~130 Hz as the note dies: a muffled "bwoop", dub-chord style, which the tape echo then repeats, darker each time */
+static void render_pulse(drum_t *v, uint32_t n, float g)
 {
     uint32_t j;
-    int k;
-    float x1, x2, amp, att;
+    float ph, amp, att, env, x1, x2;
     if (!v->on)
         return;
-    x1 = v->x1, x2 = v->x2, amp = v->amp, att = v->att;
+    ph = v->ph, amp = v->amp, att = v->att, env = v->idx, x1 = v->x1, x2 = v->x2;
     for (j = 0; j < n; j++) {
-        float in = 0.0f, hp, x;
-        for (k = 0; k < 4; k++) {
-            v->mph[k] += HAT_INC[k];
-            if (v->mph[k] >= 1.0f)
-                v->mph[k] -= 1.0f;
-            in += v->mph[k] < 0.5f ? 0.25f : -0.25f;
-        }
-        noise = noise * 1664525u + 1013904223u;
-        in = 0.5f * in + 0.6f * (float)(int32_t)noise * (1.0f / 2147483648.0f);
-        hp = in - x2 - 0.8f * x1;
-        x1 += hat_f * hp;
-        x2 += hat_f * x1;
-        x = hp * amp * att * g;
-        mixl[j] += x * pl;
-        mixr[j] += x * pr;
-        rsend[j] += x * 0.2f;
-        esend[j] += x * 0.08f;
+        float w, hp, f, x, p2;
+        p2 = ph + v->pw;
+        if (p2 >= 1.0f)
+            p2 -= 1.0f;
+        w = (blep_saw(ph, v->inc) - blep_saw(p2, v->inc)) * 0.5f;
+        f = 1.425e-4f * (130.0f + 1000.0f * env * env);
+        hp = w - x2 - 0.7f * x1;
+        x1 += f * hp;
+        x2 += f * x1;
+        x = x2 * amp * att * g;
+        mixl[j] += x * v->pl;
+        mixr[j] += x * v->pr;
+        rsend[j] += x * 0.3f;
+        esend[j] += x * 0.9f;
+        ph += v->inc;
+        if (ph >= 1.0f)
+            ph -= 1.0f;
+        env *= v->fdec;
         amp *= v->adec;
-        att += (1.0f - att) * 0.3f;
+        att += (1.0f - att) * 0.01f;
     }
+    v->ph = ph;
     v->x1 = fm_flush(x1);
     v->x2 = fm_flush(x2);
+    v->idx = env;
     v->amp = amp;
     v->att = att;
     v->on = amp > 0.0005f;
+}
+
+static void render_glitch(uint32_t n, float g)
+{
+    uint32_t j;
+    if (!gx.on)
+        return;
+    for (j = 0; j < n; j++) {
+        float x = 0.0f, y;
+        if (gx.len > 0) {
+            if (gx.tone) {
+                x = gx.ph < 0.5f ? 0.6f : -0.6f;
+                gx.ph += gx.inc * (1.0f - 0.25f * (1.0f - (float)gx.len / (float)gx.blen));
+                if (gx.ph >= 1.0f)
+                    gx.ph -= 1.0f;
+            } else {
+                noise = noise * 1664525u + 1013904223u;
+                x = (float)(int32_t)noise * (1.0f / 2147483648.0f);
+            }
+            x *= gx.amp;
+            gx.amp *= gx.adec;
+            if (--gx.len == 0)
+                gx.gap_c = gx.bursts > 0 ? gx.gap : 0;
+        } else if (gx.gap_c > 0) {
+            if (--gx.gap_c == 0) {              /* the next burst of a stutter: softer, and the other source half the time */
+                gx.bursts--;
+                gx.amp0 *= 0.8f;
+                gx.amp = gx.amp0;
+                gx.tone = (uint8_t)(frand() < 0.5f);
+                glitch_burst();
+            }
+        } else if (gx.lp1 < 0.0003f && gx.lp1 > -0.0003f && gx.lp2 < 0.0003f && gx.lp2 > -0.0003f) {
+            gx.on = 0;                          /* done, and the filters have rung out */
+            gx.lp1 = gx.lp2 = 0.0f;
+            return;
+        }
+        if (++gx.hold_c >= gx.hold_n) {         /* sample-rate reduction, and bit reduction */
+            gx.hold_c = 0;
+            gx.held = (float)(int)(x * gx.q + (x < 0.0f ? -0.5f : 0.5f)) / gx.q;
+        }
+        gx.lp1 += 0.3f * (gx.held - gx.lp1);    /* ~2.5 kHz, twice */
+        gx.lp2 += 0.3f * (gx.lp1 - gx.lp2);
+        y = gx.lp2 * g;
+        mixl[j] += y * gx.pl * 0.7f;
+        mixr[j] += y * gx.pr * 0.7f;
+        rsend[j] += y * 0.45f;
+        esend[j] += y * 0.9f;
+    }
+    gx.lp1 = fm_flush(gx.lp1);
+    gx.lp2 = fm_flush(gx.lp2);
 }
 
 static void render_drums(uint32_t n)
@@ -1663,20 +1814,20 @@ static void render_drums(uint32_t n)
     uint32_t j;
     const float g = pulse_vol * 1.1f;
     drum_t *v;
-    v = &drum[0];                                /* thump: a sine falling to its note */
+    v = &drum[0];                                /* thump: a sine falling to its note, warmed by a little saturation */
     if (v->on) {
         float ph = v->ph, inc = v->inc, amp = v->amp, att = v->att;
         for (j = 0; j < n; j++) {
-            float x = sine(ph) * amp * att * g;
+            float x = fm_tanhf(sine(ph) * 1.8f) * 0.8f * amp * att * g;
             mixl[j] += x;
             mixr[j] += x;
-            rsend[j] += x * 0.1f;
+            rsend[j] += x * 0.12f;
             ph += inc;
             if (ph >= 1.0f)
                 ph -= 1.0f;
-            inc += (v->inc_end - inc) * 0.0012f;
+            inc += (v->inc_end - inc) * 0.0009f;
             amp *= v->adec;
-            att += (1.0f - att) * 0.02f;
+            att += (1.0f - att) * 0.012f;
         }
         v->ph = ph;
         v->inc = inc;
@@ -1684,14 +1835,39 @@ static void render_drums(uint32_t n)
         v->att = att;
         v->on = amp > 0.0005f;
     }
-    render_hat(&drum[1], n, g * 0.2f, 0.6f, 1.0f);    /* closed: a little right */
-    render_hat(&drum[2], n, g * 0.14f, 1.0f, 0.7f);   /* open: a little left */
+    render_pulse(&drum[1], n, g * 0.8f);
+    render_glitch(n, g * 1.1f);
+}
+
+/* a tear in the tape: the echoes' return crushed, held in a staircase, or dropped out for a moment */
+static void tear(float *el, float *er, float *xl, float *xr)
+{
+    float *p[4];
+    int i;
+    p[0] = el, p[1] = er, p[2] = xl, p[3] = xr;
+    if (eg.left > 0) {
+        eg.left--;
+        if (eg.kind != 2) {
+            if (++eg.hold_c >= eg.hold_n) {
+                eg.hold_c = 0;
+                for (i = 0; i < 4; i++)
+                    eg.held[i] = (float)(int)(*p[i] * eg.q + (*p[i] < 0.0f ? -0.5f : 0.5f)) / eg.q;
+            }
+            for (i = 0; i < 4; i++) {
+                eg.lp[i] += 0.35f * (eg.held[i] - eg.lp[i]);
+                *p[i] = eg.lp[i];
+            }
+        }
+    }
+    eg.gain += ((eg.left > 0 && eg.kind == 2 ? 0.0f : 1.0f) - eg.gain) * (eg.left > 0 ? 0.004f : 0.0008f);
+    for (i = 0; i < 4; i++)
+        *p[i] *= eg.gain;
 }
 
 static void render_chunk(int32_t *out, uint32_t n, float gain)
 {
     uint32_t j;
-    const float rg = rev_send * rev_in_gain * (1.0f - 0.25f * arcm), eg = echo_send;
+    const float rg = rev_send * rev_in_gain * (1.0f - 0.25f * arcm), eg_send = echo_send;
     for (j = 0; j < n; j++)
         mixl[j] = mixr[j] = rsend[j] = esend[j] = 0.0f;
     render_pad(n);
@@ -1700,13 +1876,19 @@ static void render_chunk(int32_t *out, uint32_t n, float gain)
     render_drums(n);
     for (j = 0; j < n; j++) {
         float wl, wr, l, r, el, er, xl, xr;
-        echoes(esend[j] * eg, &el, &er, &xl, &xr);
+        echoes(esend[j] * eg_send, &el, &er, &xl, &xr);
+        if (eg.left > 0 || eg.gain < 0.999f)
+            tear(&el, &er, &xl, &xr);
         reverb((rsend[j] * rg + (el + er + xl + xr) * 0.35f * rev_send) * 0.8f, &wl, &wr);
         l = (mixl[j] + 0.75f * el + 0.3f * xl + 1.3f * wl) * 0.36f * gain;
         r = (mixr[j] + 0.75f * er + 0.3f * xr + 1.3f * wr) * 0.36f * gain;
-        out[2 * j] = (int32_t)(fm_tanhf(l) * 8300000.0f);
-        out[2 * j + 1] = (int32_t)(fm_tanhf(r) * 8300000.0f);
+        mlp[0] += 0.5f * (l - mlp[0]);
+        mlp[1] += 0.5f * (r - mlp[1]);
+        out[2 * j] = (int32_t)(fm_tanhf(mlp[0]) * 8300000.0f);
+        out[2 * j + 1] = (int32_t)(fm_tanhf(mlp[1]) * 8300000.0f);
     }
+    mlp[0] = fm_flush(mlp[0]);
+    mlp[1] = fm_flush(mlp[1]);
 }
 
 /* the arc: a slow tide, minutes long, between sparse (-1) and full (+1); Motion sets how far it goes */
@@ -1718,6 +1900,22 @@ static void control(uint32_t n)                 /* once a chunk: the slow things
     int i;
     mods_step(n);
     heads_step(n);
+    if (en_playing && !en_frozen && glit > 0.0f && eg.left <= 0) {      /* the tape tears now and then */
+        eg.idle -= (int32_t)n;
+        if (eg.idle <= 0) {
+            eg.kind = (uint8_t)(1 + irand(3));
+            eg.left = (int32_t)((0.06f + 0.3f * frand()) * EN_SR);
+            eg.hold_c = 0;
+            if (eg.kind == 3) {
+                eg.hold_n = 80 + irand(420);                    /* a staircase, 90..550 Hz */
+                eg.q = fm_exp2f(5.0f + 2.0f * frand()) * (1.0f / 0.08f);
+            } else {
+                eg.hold_n = 3 + irand(8);                       /* a crush: 4 to 14 kHz sample rate */
+                eg.q = fm_exp2f(3.5f + 2.0f * frand()) * (1.0f / 0.08f);
+            }
+            eg.idle = (int32_t)((6.0f + 20.0f * frand()) * EN_SR / (0.25f + glit));
+        }
+    }
     if (arc_left <= n) {
         float r = frand() * 2.0f - 1.0f;
         arc_tgt = r * (0.6f + 0.4f * frand()) + (r > 0.0f ? 0.25f : -0.25f);   /* away from the middle */

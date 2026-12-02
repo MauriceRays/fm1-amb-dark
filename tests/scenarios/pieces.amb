@@ -5,13 +5,13 @@ expect piece 0
 tap ENV
 spin K1 -10
 expect par0 50
-# the next piece: Departures, its recipe (tempo 60, no pulse, C# Ionian)
+# the next piece: Departures, its recipe (tempo 60, a quiet pulse of 28, C# Aeolian)
 turn PRESET 1
 expect piece 1
 expect par18 60
-expect par3 0
+expect par3 28
 expect par19 1
-expect pool 0xAB5
+expect pool 0x5AD
 wait 8000
 shot departures.png
 # and Voices

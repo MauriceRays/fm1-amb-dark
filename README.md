@@ -2,8 +2,8 @@
 
 AMB-1 turns the M-VAVE FM-1 into a generative ambient machine, inspired by Brian Eno's
 *Music for Airports*. It plays itself from the moment it's switched on: breathing voices, soft
-bells on tape loops of unequal length, a gliding bass and quiet Euclidean percussion, all through
-a tape echo, a long tape loop and a plate reverb. You don't perform it, you tend it: pick a piece
+bells on tape loops of unequal length, a gliding bass, a dark Euclidean pulse and glitches, all through
+a tape echo, a long tape loop and a plate reverb. This is the dark edit: lower, duller, and no hats. You don't perform it, you tend it: pick a piece
 and a scale, take notes out, put them back, and let it grow.
 
 ![AMB-1's screen: the garden](docs/img/screen-garden.png) ![Voices](docs/img/screen-voices.png) ![Frozen](docs/img/screen-frozen.png)

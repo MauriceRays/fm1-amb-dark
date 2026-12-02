@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* The instrument: a generative ambient garden. Four layers draw on one pool of notes (a scale:
+/* The instrument: a generative ambient garden, in its dark edit (lower pad and bells, a muffled echo and plate, a pulse
+ * and a glitch where the hats were). Four layers draw on one pool of notes (a scale:
  * the root plus up to eleven more pitch classes) and one chord that drifts slowly through it:
  *
  *   PAD     four breathing voices: each swells in, hangs and fades on its own cycle (unequal lengths,
@@ -13,8 +14,11 @@
  *           quarter notes), each holding a short phrase that shifts against the others, each its own
  *           shade of bell. EVOLVE changes a note now and then; DENSITY sets how many notes a loop holds.
  *   BASS    a sine and its sub-octave on the chord's root (now and then its fifth), gliding.
- *   PULSE   a soft thump, a closed hat and an open hat, each on its own Euclidean pattern (16, 12 and 7
- *           sixteenths): polyrhythms. HITS sets how many; the patterns turn and change around it.
+ *   PULSE   a dark thump, a muffled sub-pulse (a filtered pulse wave on the chord, dub-style) and a glitch
+ *           (bit-crushed ticks, buzzes and stutters), each on its own Euclidean pattern (16, 12 and 7
+ *           sixteenths): polyrhythms. HITS sets how many; the patterns turn and change around it. No hats.
+ *           GLITCH sets how often and how hard the glitch voice fires, and how often the tape's echoes
+ *           tear (a crushed, held or dropped-out repeat).
  *
  * Over it all, the ARC: a slow tide, minutes long, between sparse (fewer bells, a darker vowel, a quieter
  * pulse, more reverb) and full; MOTION sets how far it goes. And rests: with EVOLVE, the pulse
@@ -33,7 +37,7 @@
 #define EN_SR 44100.0f
 #define EN_NLOOP 4                     /* bell tape loops */
 #define EN_LOOP_MAX 29
-#define EN_NDRUM 3                     /* pulse: thump, closed hat, open hat */
+#define EN_NDRUM 3                     /* pulse: thump, sub-pulse, glitch */
 #define EN_NPAD 4                      /* pad voices */
 
 /* modes: pools relative to the root (bit i: root + i semitones) */
@@ -54,7 +58,7 @@ enum {
     P_TUNE, P_MIDI, P_TEMPO, P_ROOT, P_MODE, P_BOCT,  /* setup, panel encoders, bell octave */
     P_PADTONE,                                        /* the pad's colour, set by the piece: Rhodes, Voices */
     P_BASSOCT, P_GLIDE, P_FIFTH,                      /* bass: its octave, its glide, how often it leans on the fifth */
-    P_SWING, P_HATS,                                  /* pulse: swing, the hats' colour */
+    P_SWING, P_GLITCH,                                /* pulse: swing, the glitch amount (was Hats: same slot) */
     P_NPARAMS
 };
 typedef struct {

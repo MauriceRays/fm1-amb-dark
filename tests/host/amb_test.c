@@ -298,6 +298,92 @@ int main(void)
         en_play(1);
     }
 
+    /* the pulse layer has no hats: alone (no echo, no plate, Glitch off), it is thump and sub-pulse, all low:
+     * a hat is noise above 4 kHz, which crosses zero tens of thousands of times a second; these cross hundreds */
+    {
+        long z = 0;
+        int b2, j;
+        float prev = 0.0f, hi = 0.0f;
+        en_init();
+        en_set(P_PAD, 0);
+        en_set(P_BELLS, 0);
+        en_set(P_BASS, 0);
+        en_set(P_PULSE, 100);
+        en_set(P_HITS, 100);
+        en_set(P_GLITCH, 0);
+        en_set(P_ECHO, 0);
+        en_set(P_REVERB, 0);
+        en_play(1);
+        for (b2 = 0; b2 < 40 * 44100 / 256; b2++) {
+            en_render(buf, 256, 2048);
+            for (j = 0; j < 256; j++) {
+                float x = (float)buf[2 * j];
+                z += (x > 0.0f) != (prev > 0.0f);
+                prev = x;
+                hi = fmaxf(hi, fabsf(x) / 8388608.0f);
+            }
+        }
+        CHECK(hi > 0.02f, "the pulse is silent (%f)", (double)hi);
+        CHECK(z < 40 * 1500, "the pulse has hats in it: %ld zero crossings in 40 s", z);
+        printf("  pulse alone: peak %.3f, %ld zero crossings in 40 s\n", (double)hi, z);
+    }
+
+    /* the glitch: off at 0 (it never fires), firing and bounded at 100 */
+    {
+        int k, fired0 = 0, fired1 = 0;
+        for (k = 0; k < 2; k++) {
+            int b2;
+            en_init();
+            en_set(P_PULSE, 100);
+            en_set(P_HITS, 100);
+            en_set(P_EVOLVE, 100);
+            en_set(P_GLITCH, k ? 100 : 0);
+            en_play(1);
+            peak = 0.0f;
+            for (b2 = 0; b2 < 60 * 44100 / 256; b2++) {
+                en_render(buf, 256, 2048);
+                if (en_drum_glow[2] > 0.5f)
+                    k ? fired1++ : fired0++;
+                for (i = 0; i < 512; i++) {
+                    float x = (float)buf[i] / 8388608.0f;
+                    if (x != x)
+                        bad++;
+                    if (fabsf(x) > peak)
+                        peak = fabsf(x);
+                }
+            }
+            CHECK(peak < 1.0f, "Glitch %d: peak %f", k ? 100 : 0, (double)peak);
+        }
+        CHECK(fired0 == 0, "Glitch 0 still fired (%d blocks)", fired0);
+        CHECK(fired1 > 0, "Glitch 100 never fired");
+        CHECK(!bad, "NaN with the glitch on");
+        printf("  glitch: fired in %d of %d blocks at 100\n", fired1, 60 * 44100 / 256);
+    }
+
+    /* the dark pad: nothing above a few kHz (the pad alone, Bright at its default) */
+    {
+        long z = 0;
+        int b2, j;
+        float prev = 0.0f;
+        en_init();
+        en_set(P_BELLS, 0);
+        en_set(P_BASS, 0);
+        en_set(P_PULSE, 0);
+        en_set(P_ECHO, 0);
+        en_set(P_REVERB, 0);
+        en_play(1);
+        for (b2 = 0; b2 < 40 * 44100 / 256; b2++) {
+            en_render(buf, 256, 2048);
+            for (j = 0; j < 256; j++) {
+                float x = (float)buf[2 * j];
+                z += (x > 0.0f) != (prev > 0.0f);
+                prev = x;
+            }
+        }
+        CHECK(z < 40 * 550, "the pad is not dark: %ld zero crossings in 40 s", z);
+        printf("  pad alone: %ld zero crossings in 40 s\n", z);
+    }
+
     /* stop: the tails die away */
     for (i = 0; i < P_NPARAMS; i++)
         en_set(i, en_param_info(i)->def);

@@ -3,7 +3,7 @@
 wait 200
 listen
 wait 100
-said Garden page: Tempo 72, Evolve 35, Motion 50, Drift 39 seconds. Piece Garden, D Dorian, growing
+said Garden page: Tempo 72, Evolve 40, Motion 55, Drift 39 seconds. Piece Garden, D Dorian, growing
 # (the garden follows, queued: the chord, how far to the next, the scale from the root up)
 listen
 where
@@ -11,7 +11,7 @@ said Scale D, E, F, G, A, B, C
 # a page settles before it is said
 tap ENV
 wait 300
-said Pad page: Level 60, Swell 60, Bright 40, Colour Rhodes
+said Pad page: Level 60, Swell 65, Bright 18, Colour Rhodes
 tap GLO
 wait 300
 said Setup page: Root D, Tune 0, MIDI out On, Lights On
@@ -27,7 +27,7 @@ wait 300
 # SELECT turns the pages
 turn SELECT -1
 wait 300
-said Space page: Echo 45, Echo time 1 bar, Reverb 65, Size 80
+said Space page: Echo 50, Echo time 1 bar, Reverb 70, Size 85
 spin K2 -1
 wait 300
 said Echo time 1/2.
@@ -60,7 +60,7 @@ said MODE Phrygian
 turn ALGO -1
 said MODE Dorian
 turn PRESET 1
-said PIECE Departures, C# Ionian, tempo 60
+said PIECE Departures, C# Aeolian, tempo 60
 wait 300
 unsaid Level
 turn PRESET -1
@@ -112,4 +112,4 @@ wait 1000
 said Tempo 74
 # WHERE: everything again
 where
-said Garden page: Tempo 74, Evolve 35, Motion 50, Drift 1 minute 8 seconds. Piece Garden, D Dorian, resting
+said Garden page: Tempo 74, Evolve 40, Motion 55, Drift 1 minute 8 seconds. Piece Garden, D Dorian, resting

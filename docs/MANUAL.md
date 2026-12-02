@@ -2,8 +2,9 @@
 
 AMB-1 turns your M-VAVE FM-1 into a generative ambient machine, inspired by Brian Eno's
 *Music for Airports*. Switch it on and it starts playing by itself. You'll hear breathing voices,
-soft bells on tape loops of different lengths, a gliding bass and quiet Euclidean percussion, all
-through a short echo, a long tape loop and a plate reverb. You don't perform it so much as tend
+soft bells on tape loops of different lengths, a gliding bass, a dark Euclidean pulse and now and
+then a glitch, all through a short echo, a long tape loop and a plate reverb. This is the dark edit:
+everything sits lower and duller than it did, and there are no hats. You don't perform it so much as tend
 it: pick a piece and a scale, take notes out, put them back, and let it grow.
 
 ![A drawing of the FM-1 running AMB-1, each control labeled with what it does. The Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AMB-1, each control labeled")
@@ -64,7 +65,7 @@ python3 base/tools/fm1_install.py amb-1.0.fwsc
 AMB-1 starts playing as soon as you switch it on. Try this:
 
 1. **Listen.** The first piece, Garden, is playing in D Dorian, with the pad, bells, bass and a
-   soft pulse. Turn MASTER to set the volume.
+   dark pulse with glitches in it. Turn MASTER to set the volume.
 2. **Try another piece.** Turn PRESETS. Each of the eight pieces has its own key, tempo, sounds
    and amount of movement.
 3. **Change the scale.** Press a key whose note is lit to take that note out of the scale, so
@@ -133,8 +134,8 @@ A key, a knob or another button puts the card away, and letting go does nothing 
   rings a bell.
 - On the left are the four layers' levels as they sound: pad (green), bells (blue), bass (olive)
   and pulse (dark).
-- On the right are the three pulse rings: the thump (16 steps), the closed hat (12) and the open
-  hat (7). The hits fade while the pulse sits a few bars out.
+- On the right are the three pulse rings: the thump (16 steps), the sub-pulse (12) and the glitch
+  (7). The hits fade while the pulse sits a few bars out.
 - At the bottom are the page's name and seven dots, one for each page, then its four values, one
   for each knob. Each value has a dial (or, for a switch, its positions). The one you're turning
   lights up.
@@ -147,24 +148,29 @@ A key, a knob or another button puts the card away, and letting go does nothing 
 
 AMB-1 grows four layers from one scale and one chord.
 
-- The **pad** is four breathing voices. Each one swells in, hangs and fades on its own cycle. The
+- The **pad** is four breathing voices, kept low (A2 to C5), with a sub-octave under the lowest one. Each one swells in, hangs and fades on its own cycle. The
   cycles have different lengths, around 11 to 19 seconds at first, like the tape loops of "2/1".
   Each voice takes its note of the chord as it starts, so the chord forms and dissolves instead of
   sitting still. The pad can be a filtered Rhodes that blooms brighter as it swells, or sung voices.
   Every so often (set by **Drift**), the chord moves to another one in the scale. Voices on notes
   the new chord shares hold to the end of their breath. The others fade out and breathe in again on
   their new notes.
-- The **bells** are FM bells, struck softly like a piano slowed to half speed. Four tape loops play
+- The **bells** are FM bells an octave lower than before, struck softly like a piano slowed to half speed,
+  and muffled: each strike is low-passed, and the filter closes as the bell dies. Four tape loops play
   them, 13, 17, 23 and 29 beats long. Each loop holds a few notes, so the loops slide against each
   other and the melody never quite repeats. Each loop has its own shade of bell, and now and then a
   note rings with its octave.
 - The **bass** plays the chord's root, low, soft and gliding, and sometimes leans on the fifth.
-- The **pulse** is a soft thump tuned to the chord's root, a closed hi-hat and an open one. Each
-  plays its own Euclidean pattern, over 16, 12 and 7 sixteenths, so they make polyrhythms. The
-  patterns slowly turn, and gain or lose a hit.
+- The **pulse** is a dark thump tuned low to the chord's root, a sub-pulse and a glitch. The sub-pulse is a
+  muffled pulse wave on the chord's root, fifth or octave, its filter closing as it dies, so the echo repeats
+  it like a dub chord. The glitch is a bit-crushed tick, buzz or stutter, low-passed so it stays dark, and it
+  sometimes lands off the grid. Each plays its own Euclidean pattern, over 16, 12 and 7 sixteenths, so they
+  make polyrhythms. The patterns slowly turn, and gain or lose a hit. There are no hats.
 
 Then comes the space, after Eno's chain for *Discreet Music*: a short tape echo, a long tape loop
-and a plate reverb. The tape loop is up to 5.6 seconds long and has two heads, and each repeat
+and a plate reverb, all dulled so that every repeat comes back darker. With **Glitch** up, the tape also
+tears now and then: for a moment its repeats are crushed, held in a staircase or dropped out, and the plate
+rings what is left. The tape loop is up to 5.6 seconds long and has two heads, and each repeat
 comes back darker and thinner. The space is most of what you hear. The echo is stereo, and it
 changes as it goes. With **Motion** up, its two heads wander across the stereo field and the
 repeats fall in changing patterns. Now and then the second head slides to another part of the
@@ -190,13 +196,13 @@ Tune, MIDI out and Lights are shared by all the pieces.
 | Piece | What it is |
 |---|---|
 | **Garden** | D Dorian, 72: everything, gently. Rhodes. |
-| **Departures** | C# Ionian, 60: soft, slowed-piano bells an octave down over a quiet Rhodes, as "1/1". |
+| **Departures** | C# Aeolian, 60: soft, slowed-piano bells over a quiet, dark Rhodes, as "1/1". |
 | **Voices** | F Aeolian, 56: only the sung voices on unequal loops and a low bass, as "2/1". |
-| **Afternoon** | G Lydian, 84: a bright Rhodes, busier bells, a light pulse. |
-| **Night Bus** | A Aeolian, 96: the pulse forward, metallic bells, short echoes. |
-| **Shoreline** | E pentatonic major, 64: dark, round bells lost in long echoes, as "2/2". |
-| **Glass** | Eb pentatonic minor, 76: clangy bells an octave up, dense. |
-| **Tides** | Bb Mixolydian, 70: sung voices, the most changeable (Evolve and Motion high). |
+| **Afternoon** | G Aeolian, 78: a muffled Rhodes, busier bells, a light pulse. |
+| **Night Bus** | A Phrygian, 92: the pulse and glitch forward, dull metallic bells, short echoes. |
+| **Shoreline** | E pentatonic minor, 60: dark, round bells lost in long echoes, as "2/2". |
+| **Glass** | Eb pentatonic minor, 70: the clangiest bells, dulled, dense. |
+| **Tides** | Bb Aeolian, 66: sung voices, the most changeable (Evolve and Motion high). |
 
 ---
 
@@ -252,9 +258,10 @@ the layer's level. Turn SELECT to step through the pages in this order.
 ![The Pulse page: LEVEL 40, HITS 35, SWING 50%, HATS 50](img/screen-pulse.png "The Pulse page")
 
 - **Level** sets the pulse's volume.
-- **Hits** sets how many beats the three rings play. At 0, there's no pulse.
+- **Hits** sets how many beats the three rings play. At 0, there's no pulse (and no stray glitches).
 - **Swing** pushes the off sixteenths later, from straight (50%) to a heavy lilt (75%).
-- **Hats** goes from dark and long to bright and crisp.
+- **Glitch** sets how often the glitch fires and how hard it is crushed, and how often the tape tears. At 0, no
+  glitch and no tears.
 
 ### FX: Space
 
@@ -383,29 +390,29 @@ The defaults are Garden's; each piece has its own.
 | Page | Value | Range | Garden |
 |---|---|---|---|
 | Garden | Tempo | 30–120 | 72 |
-| Garden | Evolve | 0–100 | 35 |
-| Garden | Motion | 0–100 | 50 |
+| Garden | Evolve | 0–100 | 40 |
+| Garden | Motion | 0–100 | 55 |
 | Garden | Drift | 20 s – 5:00 | 25 (about 40 s) |
 | Pad | Level | 0–100 | 60 |
-| Pad | Swell | 0–100 | 60 |
-| Pad | Bright | 0–100 | 40 |
+| Pad | Swell | 0–100 | 65 |
+| Pad | Bright | 0–100 | 18 |
 | Pad | Colour | Rhodes, Voices | Rhodes |
-| Bells | Level | 0–100 | 65 |
-| Bells | Density | 0–100 (0 to 5 notes a loop) | 40 |
-| Bells | Tone | 0–100 | 50 |
+| Bells | Level | 0–100 | 55 |
+| Bells | Density | 0–100 (0 to 5 notes a loop) | 38 |
+| Bells | Tone | 0–100 | 20 |
 | Bells | Octave | −2 – +2 | 0 |
-| Bass | Level | 0–100 | 45 |
+| Bass | Level | 0–100 | 52 |
 | Bass | Octave | −1 – +1 | 0 |
-| Bass | Glide | 0–100 (20 ms – 1.2 s) | 20 |
+| Bass | Glide | 0–100 (20 ms – 1.2 s) | 25 |
 | Bass | Fifth | 0–100 | 35 |
-| Pulse | Level | 0–100 | 40 |
-| Pulse | Hits | 0–100 | 35 |
+| Pulse | Level | 0–100 | 48 |
+| Pulse | Hits | 0–100 | 50 |
 | Pulse | Swing | 50%–75% | 50% |
-| Pulse | Hats | 0–100 | 50 |
-| Space | Echo | 0–100 | 45 |
+| Pulse | Glitch | 0–100 | 45 |
+| Space | Echo | 0–100 | 50 |
 | Space | Echo time | 1/4., 1/2, 1/2., 1 bar, 2 bars, 4 bars | 1 bar |
-| Space | Reverb | 0–100 | 65 |
-| Space | Size | 0–100 | 80 |
+| Space | Reverb | 0–100 | 70 |
+| Space | Size | 0–100 | 85 |
 | Setup | Root | C – B | D |
 | Setup | Tune | −50 – +50 cents | 0 |
 | Setup | MIDI out | Off, On | On |
