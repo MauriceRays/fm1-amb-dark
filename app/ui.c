@@ -42,22 +42,22 @@ static const char *const KNOB_LABEL[NVIEWS][4] = {
 /* the screen's colours: the cover of Ambient 1: Music for Airports (1978), as the web app and the site.
  * The map's paper, its ink; the land's greens for the pad (the chord) and the scale, its rivers for the
  * bells; the bass and the pulse in darker inks. Each layer has a pale tint for the shapes at rest. */
-#define K_BG RGB(246, 238, 181)
-#define K_PANEL RGB(255, 251, 224)
-#define K_LINE RGB(208, 214, 150)
-#define K_DIM RGB(112, 106, 58)
-#define K_TEXT RGB(29, 27, 2)
-#define K_ACC RGB(64, 128, 124)          /* the accent: the page, the knob being turned, a message's word */
-#define K_BELL RGB(84, 153, 149)
-#define K_BELL_T RGB(176, 214, 206)
-#define K_PAD RGB(112, 142, 62)
-#define K_PAD_T RGB(208, 220, 146)
-#define K_PULSE RGB(70, 66, 28)
-#define K_PULSE_T RGB(214, 214, 160)
-#define K_BASS RGB(138, 128, 52)
-#define K_BASS_T RGB(222, 218, 160)
-#define K_FROST RGB(60, 132, 160)
-#define K_FROST_T RGB(170, 210, 216)
+#define K_BG RGB(8, 12, 24)
+#define K_PANEL RGB(14, 21, 40)
+#define K_LINE RGB(28, 40, 68)
+#define K_DIM RGB(126, 142, 172)
+#define K_TEXT RGB(232, 238, 248)
+#define K_ACC RGB(72, 204, 198)          /* the accent: the page, the knob being turned, a message's word */
+#define K_BELL RGB(88, 210, 202)
+#define K_BELL_T RGB(24, 58, 66)
+#define K_PAD RGB(130, 204, 92)
+#define K_PAD_T RGB(28, 54, 34)
+#define K_PULSE RGB(196, 148, 255)
+#define K_PULSE_T RGB(46, 32, 74)
+#define K_BASS RGB(242, 184, 75)
+#define K_BASS_T RGB(62, 46, 18)
+#define K_FROST RGB(96, 196, 245)
+#define K_FROST_T RGB(22, 52, 74)
 
 static struct {
     uint8_t view;
